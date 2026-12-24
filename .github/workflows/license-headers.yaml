@@ -13,7 +13,7 @@ jobs:
     name: check_license_headers_applied
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         name: Checkout code
       # Note: directories weren't being ignored for some reason via -ignore '.github/**' -ignore 'tests/**'
       - name: Ignore directories workaround
