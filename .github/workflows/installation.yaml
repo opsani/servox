@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         with:
           fetch-depth: 1
       - name: Output Python version
@@ -17,13 +17,13 @@ jobs:
         run: |
           echo "::set-output name=python-version::$(cat .python-version)"
       - name: Cache pyenv versions
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: cached-pyenvs
         with:
           path: /opt/hostedtoolcache/pyenv_root
           key: ${{ runner.os }}-pyenv
       - name: Install pyenv versions
-        uses: gabrielfalcao/pyenv-action@v11
+        uses: gabrielfalcao/pyenv-action@c35d86605f074d0c7ce32e4aa79ef91645a57f14 # v11
         with:
           default: ${{ steps.python-version.outputs.python-version }}
         # if: steps.cached-pyenvs.outputs.cache-hit != 'true'
@@ -36,7 +36,7 @@ jobs:
           poetry env info
           poetry env use `cat .python-version`
       - name: Cache dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: cached-poetry-dependencies
         with:
           path: .venv
